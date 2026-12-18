@@ -2,27 +2,26 @@
 
 import { useEffect, useRef } from "react";
 
-const noticeKey = "g2g-closure-2026-12-31";
-
 export function ClosureNotice() {
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(noticeKey)) return;
-    } catch {
-      // Storage may be disabled in the browser.
+    function showNotice() {
+      const element = dialog.current;
+      if (element && !element.open) element.showModal();
     }
-    dialog.current?.showModal();
+
+    function onPageShow(event: PageTransitionEvent) {
+      if (event.persisted) showNotice();
+    }
+
+    showNotice();
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
   }, []);
 
   function acknowledge() {
     dialog.current?.close();
-    try {
-      sessionStorage.setItem(noticeKey, "1");
-    } catch {
-      // The dialog can still be dismissed without storage.
-    }
   }
 
   return (
