@@ -1,3 +1,4 @@
+import { ClosureNotice } from "@/components/closure-notice";
 import Link from "next/link";
 import { db } from "@/db";
 import { events } from "@/db/schema";
@@ -22,6 +23,7 @@ export default async function Home() {
     .limit(1);
   return (
     <ConferenceShell>
+      <ClosureNotice />
       <div className={styles.homeLayout}>
         <div className={styles.homeSections}>
           {!!event?.agenda.length && (
